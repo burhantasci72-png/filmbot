@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İNADINA TV COMBO EDİT</title>
+    <style>
+        :root {
+            --primary: #4a148c;
+            --secondary: #7b1fa2;
+            --accent: #e91e63;
+            --light: #f3e5f5;
+            --dark: #12005e;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --info: #2196f3;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: var(--light);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .file-input-container {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .file-input-container:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--accent);
+        }
+        
+        .file-input-label {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .file-input-label:hover {
+            background-color: #d81b60;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        #fileInput {
+            display: none;
+        }
+        
+        .file-name {
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .options-panel {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .options-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .option-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+        }
+        
+        .option-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .option-row label {
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .separator-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .separator-input input {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(0, 0, 0, 0.2);
+            color: white;
+            width: 100px;
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #388e3c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-download {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-download:hover {
+            background-color: #d81b60;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1976d2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #d32f2f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:disabled {
+            background-color: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.5;
+        }
+        
+        .btn:disabled:hover {
+            background-color: #666;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .result-section {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .result-header h2 {
+            font-size: 1.5rem;
+            color: var(--light);
+        }
+        
+        .result-count {
+            background-color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .result-text {
+            width: 100%;
+            height: 400px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            color: white;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+            overflow-y: auto;
+            font-size: 0.95rem;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--light);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .notification {
+            background-color: rgba(76, 175, 80, 0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            display: none;
+            animation: slideIn 0.5s;
+        }
+        
+        .notification.error {
+            background-color: rgba(244, 67, 54, 0.9);
+        }
+        
+        .notification.warning {
+            background-color: rgba(255, 152, 0, 0.9);
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .loading-spinner {
+            display: none;
+            margin: 20px auto;
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .search-container {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .result-text {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 İNADINA TV COMBO EDİT</h1>
+            <p>Gelişmiş Kullanıcı Adı ve Şifre Yönetim Aracı</p>
+        </div>
+        
+        <div class="file-input-container">
+            <label for="fileInput" class="file-input-label">
+                📁 Dosya Seç veya Sürükle
+            </label>
+            <input type="file" id="fileInput" accept=".txt">
+            <div class="file-name" id="fileName">Henüz dosya seçilmedi</div>
+        </div>
+        
+        <div class="options-panel">
+            <div class="options-title">⚙️ İşleme Seçenekleri</div>
+            <div class="option-row">
+                <input type="checkbox" id="removeDuplicates" checked>
+                <label for="removeDuplicates">Tekrarlanan çiftleri kaldır</label>
+            </div>
+            <div class="option-row">
+                <input type="checkbox" id="sortAlphabetically" checked>
+                <label for="sortAlphabetically">Alfabetik olarak sırala (A-Z)</label>
+            </div>
+            <div class="option-row">
+                <input type="checkbox" id="removeEmpty">
+                <label for="removeEmpty">Boş satırları kaldır</label>
+            </div>
+            <div class="option-row">
+                <input type="checkbox" id="trimSpaces" checked>
+                <label for="trimSpaces">Başındaki ve sonundaki boşlukları temizle</label>
+            </div>
+            <div class="option-row">
+                <input type="checkbox" id="toLowerCase">
+                <label for="toLowerCase">Kullanıcı adlarını küçük harfe çevir</label>
+            </div>
+            <div class="option-row">
+                <input type="checkbox" id="shuffleResults">
+                <label for="shuffleResults">Sıralamadan sonra sonuçları karıştır</label>
+            </div>
+            <div class="option-row">
+                <input type="checkbox" id="removeSpecialChars">
+                <label for="removeSpecialChars">Kullanıcı adındaki özel karakterleri temizle</label>
+            </div>
+            <div class="separator-input">
+                <label>Ayırıcı:</label>
+                <input type="text" id="separatorInput" value=":" maxlength="3">
+                <span style="opacity: 0.7; font-size: 0.9rem;">(örn: : veya | veya ;)</span>
+            </div>
+        </div>
+        
+        <div class="notification" id="notification"></div>
+        <div class="loading-spinner" id="loadingSpinner"></div>
+        
+        <div class="button-container">
+            <button id="processBtn" class="btn btn-primary">
+                <span>🔧</span> Dosyayı İşle
+            </button>
+            <button id="downloadBtn" class="btn btn-download" disabled>
+                <span>📥</span> Sonuçları İndir
+            </button>
+            <button id="copyBtn" class="btn btn-secondary" disabled>
+                <span>📋</span> Panoya Kopyala
+            </button>
+            <button id="clearBtn" class="btn btn-danger" disabled>
+                <span>🗑️</span> Temizle
+            </button>
+        </div>
+        
+        <div class="result-section" id="resultSection">
+            <div class="result-header">
+                <h2>📊 İşlenmiş Sonuçlar</h2>
+                <div class="result-count" id="count">0</div>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Sonuçlarda ara...">
+            </div>
+            
+            <textarea id="resultText" class="result-text" placeholder="İşlenmiş sonuçlar burada görünecek..." readonly></textarea>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">Toplam Satır</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="uniqueCount">0</div>
+                    <div class="stat-label">Benzersiz Çift</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="duplicateCount">0</div>
+                    <div class="stat-label">Kaldırılan Tekrar</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="invalidCount">0</div>
+                    <div class="stat-label">Geçersiz Satır</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="avgPasswordLength">0</div>
+                    <div class="stat-label">Ort. Şifre Uzunluğu</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>İNADINA TV COMBO EDİT - Gelişmiş Versiyon © 2025</p>
+            <p style="font-size: 0.8rem; margin-top: 5px;">Tüm veriler tarayıcınızda işlenir, hiçbir veri sunucuya gönderilmez.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('fileInput');
+            const fileName = document.getElementById('fileName');
+            const processBtn = document.getElementById('processBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const resultSection = document.getElementById('resultSection');
+            const resultText = document.getElementById('resultText');
+            const searchInput = document.getElementById('searchInput');
+            const notification = document.getElementById('notification');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            
+            const countSpan = document.getElementById('count');
+            const totalCount = document.getElementById('totalCount');
+            const uniqueCount = document.getElementById('uniqueCount');
+            const duplicateCount = document.getElementById('duplicateCount');
+            const invalidCount = document.getElementById('invalidCount');
+            const avgPasswordLength = document.getElementById('avgPasswordLength');
+            
+            let processedData = '';
+            let allPairs = [];
+            
+            // Sürükle bırak desteği
+            const fileInputContainer = document.querySelector('.file-input-container');
+            
+            fileInputContainer.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.style.backgroundColor = 'rgba(255, 255, 255, 0.25)';
+            });
+            
+            fileInputContainer.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.style.backgroundColor = 'rgba(255, 255, 255, 0.15)';
+            });
+            
+            fileInputContainer.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.style.backgroundColor = 'rgba(255, 255, 255, 0.15)';
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    fileInput.files = files;
+                    fileName.textContent = files[0].name;
+                }
+            });
+            
+            fileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    fileName.textContent = this.files[0].name;
+                } else {
+                    fileName.textContent = 'Henüz dosya seçilmedi';
+                }
+            });
+            
+            processBtn.addEventListener('click', processFile);
+            
+            downloadBtn.addEventListener('click', function() {
+                if (!processedData) {
+                    showNotification('İndirilecek bir içerik yok.', 'error');
+                    return;
+                }
+                
+                const blob = new Blob([processedData], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `TURHANTVHD_COMBO_${new Date().getTime()}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showNotification('✅ Dosya başarıyla indirildi!');
+            });
+            
+            copyBtn.addEventListener('click', function() {
+                if (!processedData) {
+                    showNotification('Kopyalanacak bir içerik yok.', 'error');
+                    return;
+                }
+                
+                navigator.clipboard.writeText(processedData).then(() => {
+                    showNotification('✅ İçerik panoya kopyalandı!');
+                }).catch(() => {
+                    showNotification('❌ Kopyalama başarısız oldu.', 'error');
+                });
+            });
+            
+            clearBtn.addEventListener('click', function() {
+                if (confirm('Tüm sonuçları temizlemek istediğinizden emin misiniz?')) {
+                    fileInput.value = '';
+                    fileName.textContent = 'Henüz dosya seçilmedi';
+                    resultText.value = '';
+                    processedData = '';
+                    allPairs = [];
+                    resultSection.style.display = 'none';
+                    downloadBtn.disabled = true;
+                    copyBtn.disabled = true;
+                    clearBtn.disabled = true;
+                    searchInput.value = '';
+                    showNotification('🗑️ Tüm veriler temizlendi.');
+                }
+            });
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                if (!searchTerm) {
+                    displayResults(allPairs);
+                    return;
+                }
+                
+                const filtered = allPairs.filter(pair => 
+                    pair.username.toLowerCase().includes(searchTerm) || 
+                    pair.password.toLowerCase().includes(searchTerm)
+                );
+                
+                displayResults(filtered);
+                showNotification(`🔍 ${filtered.length} sonuç bulundu.`, 'warning');
+            });
+            
+            function processFile() {
+                if (!fileInput.files.length) {
+                    showNotification('⚠️ Lütfen önce bir dosya seçin.', 'warning');
+                    return;
+                }
+                
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+                
+                loadingSpinner.style.display = 'block';
+                processBtn.disabled = true;
+                
+                reader.onload = function(e) {
+                    try {
+                        const content = e.target.result;
+                        const options = {
+                            removeDuplicates: document.getElementById('removeDuplicates').checked,
+                            sortAlphabetically: document.getElementById('sortAlphabetically').checked,
+                            removeEmpty: document.getElementById('removeEmpty').checked,
+                            trimSpaces: document.getElementById('trimSpaces').checked,
+                            toLowerCase: document.getElementById('toLowerCase').checked,
+                            shuffleResults: document.getElementById('shuffleResults').checked,
+                            removeSpecialChars: document.getElementById('removeSpecialChars').checked,
+                            separator: document.getElementById('separatorInput').value || ':'
+                        };
+                        
+                        const result = processContent(content, options);
+                        
+                        displayResults(result.pairs);
+                        updateStats(result.stats);
+                        
+                        resultSection.style.display = 'block';
+                        downloadBtn.disabled = false;
+                        copyBtn.disabled = false;
+                        clearBtn.disabled = false;
+                        
+                        showNotification(`✅ İşlem tamamlandı! ${result.pairs.length} benzersiz çift bulundu.`);
+                    } catch (error) {
+                        showNotification('❌ Dosya işlenirken bir hata oluştu: ' + error.message, 'error');
+                    } finally {
+                        loadingSpinner.style.display = 'none';
+                        processBtn.disabled = false;
+                    }
+                };
+                
+                reader.onerror = function() {
+                    showNotification('❌ Dosya okunamadı.', 'error');
+                    loadingSpinner.style.display = 'none';
+                    processBtn.disabled = false;
+                };
+                
+                reader.readAsText(file);
+            }
+            
+            function processContent(content, options) {
+                const lines = content.split('\n');
+                let pairs = [];
+                let invalidLines = 0;
+                let totalPasswordLength = 0;
+                
+                for (let line of lines) {
+                    if (options.removeEmpty && !line.trim()) continue;
+                    
+                    const parts = line.split(options.separator);
+                    if (parts.length < 2) {
+                        invalidLines++;
+                        continue;
+                    }
+                    
+                    let username = parts[0];
+                    let password = parts.slice(1).join(options.separator);
+                    
+                    if (options.trimSpaces) {
+                        username = username.trim();
+                        password = password.trim();
+                    }
+                    
+                    if (!username || !password) {
+                        invalidLines++;
+                        continue;
+                    }
+                    
+                    if (options.toLowerCase) {
+                        username = username.toLowerCase();
+                    }
+                    
+                    if (options.removeSpecialChars) {
+                        username = username.replace(/[^a-zA-Z0-9._-]/g, '');
+                    }
+                    
+                    pairs.push({ username, password });
+                    totalPasswordLength += password.length;
+                }
+                
+                const totalPairs = pairs.length;
+                let duplicates = 0;
+                
+                if (options.removeDuplicates) {
+                    const seen = new Set();
+                    const uniquePairs = [];
+                    
+                    for (const pair of pairs) {
+                        const key = `${pair.username}${options.separator}${pair.password}`;
+                        if (!seen.has(key)) {
+                            seen.add(key);
+                            uniquePairs.push(pair);
+                        } else {
+                            duplicates++;
+                        }
+                    }
+                    
+                    pairs = uniquePairs;
+                }
+                
+                if (options.sortAlphabetically) {
+                    pairs.sort((a, b) => a.username.localeCompare(b.username, 'tr'));
+                }
+                
+                // Karıştırma özelliği - Sıralamadan sonra uygula
+                if (options.shuffleResults) {
+                    pairs = shuffleArray(pairs);
+                }
+                
+                const avgPassLength = pairs.length > 0 ? Math.round(totalPasswordLength / totalPairs) : 0;
+                
+                return {
+                    pairs,
+                    stats: {
+                        total: totalPairs,
+                        unique: pairs.length,
+                        duplicates,
+                        invalid: invalidLines,
+                        avgPasswordLength: avgPassLength
+                    }
+                };
+            }
+            
+            function displayResults(pairs) {
+                allPairs = pairs;
+                const separator = document.getElementById('separatorInput').value || ':';
+                processedData = pairs.map(p => `${p.username}${separator}${p.password}`).join('\n');
+                resultText.value = processedData;
+                countSpan.textContent = pairs.length;
+            }
+            
+            function shuffleArray(array) {
+                const shuffled = [...array];
+                for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+                return shuffled;
+            }
+            
+            function updateStats(stats) {
+                totalCount.textContent = stats.total;
+                uniqueCount.textContent = stats.unique;
+                duplicateCount.textContent = stats.duplicates;
+                invalidCount.textContent = stats.invalid;
+                avgPasswordLength.textContent = stats.avgPasswordLength;
+            }
+            
+            function showNotification(message, type = 'success') {
+                notification.textContent = message;
+                notification.className = 'notification';
+                if (type !== 'success') {
+                    notification.classList.add(type);
+                }
+                notification.style.display = 'block';
+                
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
